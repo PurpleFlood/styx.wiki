@@ -43,4 +43,15 @@ Both modes share the same tool definitions from `tools.nix`.
 | `nix/arsenal.nix` | Re-exports arsenal from nixpkgs |
 | `nix/netns.nix` | VPN in network namespace (devShell mode) |
 | `scripts/nyx.sh` | Main CLI script |
-| `scripts/nyx-entrypoint.sh` | Container
+| `scripts/nyx-entrypoint.sh` | Container entrypoint |
+| `scripts/ctf-vpn.sh` | VPN management (devShell) |
+| `scripts/ctf-init.sh` | CTF workspace creation |
+| `scripts/fetch-wordlists.sh` | Downloads rockyou, SecLists, linpeas |
+
+## Build flow
+
+1. `nix build .#docker-full` evaluates `flake.nix`
+2. Nix resolves all packages from `tools.nix`
+3. `dockerTools.buildLayeredImage` produces a layered OCI tarball
+4. `nyx install` loads it into Podman/Docker
+5. `nyx start` creates a container from that image with workspace volume, X11/Wayland forwarding, and optional VPN
